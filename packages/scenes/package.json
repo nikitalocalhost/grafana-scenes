@@ -30,6 +30,7 @@
     "typecheck": "tsc --emitDeclarationOnly false --noEmit",
     "test": "jest",
     "lint": "eslint --cache .",
+    "prepare": "yarn build",
     "prepack": "node ./scripts/prepack.js",
     "postpack": "node ./scripts/postpack.js",
     "i18n-extract": "i18next --config src/locales/i18next-parser.config.cjs"
