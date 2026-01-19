@@ -1,3 +1,4 @@
+import { t } from '@grafana/i18n'
 import { SceneTimeRange } from '../../core/SceneTimeRange';
 import { ALL_VARIABLE_TEXT, ALL_VARIABLE_VALUE } from '../constants';
 import { SceneVariableSet } from '../sets/SceneVariableSet';
@@ -50,7 +51,7 @@ describe('sceneInterpolator', () => {
             new TestVariable({
               name: 'test',
               value: ALL_VARIABLE_VALUE,
-              text: ALL_VARIABLE_TEXT,
+              text: t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT),
               allValue: '.*',
             }),
           ],
@@ -67,7 +68,7 @@ describe('sceneInterpolator', () => {
             new TestVariable({
               name: 'test',
               value: ALL_VARIABLE_VALUE,
-              text: ALL_VARIABLE_TEXT,
+              text: t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT),
               allValue: '$other',
             }),
             new TestVariable({

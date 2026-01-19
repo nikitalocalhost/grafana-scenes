@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import React from 'react';
 import { act } from 'react-dom/test-utils';
+import { t } from '@grafana/i18n'
 import { VariableRefresh } from '@grafana/data';
 
 import { SceneFlexItem, SceneFlexLayout } from '../../components/layout/SceneFlexLayout';
@@ -408,7 +409,7 @@ describe('SceneVariableList', () => {
         name: 'A',
         query: 'A.*',
         value: ALL_VARIABLE_VALUE,
-        text: ALL_VARIABLE_TEXT,
+        text: t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT),
         options: [],
         delayMs: 1,
         isMulti: true,

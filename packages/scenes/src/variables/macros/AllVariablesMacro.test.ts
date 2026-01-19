@@ -1,3 +1,4 @@
+import { t } from '@grafana/i18n'
 import { SceneVariableSet } from '../sets/SceneVariableSet';
 import { ConstantVariable } from '../variants/ConstantVariable';
 import { ObjectVariable } from '../variants/ObjectVariable';
@@ -35,7 +36,7 @@ describe('UrlVariables', () => {
           new TestVariable({
             name: 'cluster',
             value: ALL_VARIABLE_VALUE,
-            text: ALL_VARIABLE_TEXT,
+            text: t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT),
             isMulti: true,
             allValue: '.*',
             includeAll: true,
@@ -55,7 +56,7 @@ describe('UrlVariables', () => {
           new TestVariable({
             name: 'cluster',
             value: ALL_VARIABLE_VALUE,
-            text: ALL_VARIABLE_TEXT,
+            text: t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT),
             isMulti: true,
             includeAll: true,
           }),

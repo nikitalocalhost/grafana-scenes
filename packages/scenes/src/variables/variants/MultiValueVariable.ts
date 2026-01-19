@@ -1,3 +1,4 @@
+import { t } from '@grafana/i18n'
 import { isArray, isEqual, property } from 'lodash';
 import { map, Observable } from 'rxjs';
 
@@ -121,7 +122,7 @@ export abstract class MultiValueVariable<TState extends MultiValueVariableState 
     if (options.length === 0) {
       if (this.state.defaultToAll || this.state.includeAll) {
         stateUpdate.value = ALL_VARIABLE_VALUE;
-        stateUpdate.text = ALL_VARIABLE_TEXT;
+        stateUpdate.text = t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT);
       } else if (this.state.isMulti) {
         stateUpdate.value = [];
         stateUpdate.text = [];
@@ -136,7 +137,7 @@ export abstract class MultiValueVariable<TState extends MultiValueVariableState 
     if (this.hasAllValue()) {
       if (this.state.includeAll) {
         // Sometimes the text representation is also set the ALL_VARIABLE_VALUE, this fixes that
-        stateUpdate.text = ALL_VARIABLE_TEXT;
+        stateUpdate.text = t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT);
       } else {
         stateUpdate.value = options[0].value;
         stateUpdate.text = options[0].label;
@@ -198,7 +199,7 @@ export abstract class MultiValueVariable<TState extends MultiValueVariableState 
    */
   protected interceptStateUpdateAfterValidation(stateUpdate: Partial<MultiValueVariableState>): void {
     // If the validation wants to fix the all value (All ==> $__all) then we should let that pass
-    const isAllValueFix = stateUpdate.value === ALL_VARIABLE_VALUE && this.state.text === ALL_VARIABLE_TEXT;
+    const isAllValueFix = stateUpdate.value === ALL_VARIABLE_VALUE && this.state.text === t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT);
 
     if (
       this.skipNextValidation &&
@@ -232,7 +233,7 @@ export abstract class MultiValueVariable<TState extends MultiValueVariableState 
 
   public getValueText(fieldPath?: string): string {
     if (this.hasAllValue()) {
-      return ALL_VARIABLE_TEXT;
+      return t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT);
     }
 
     const text = fieldPath != null ? this.getFieldAtPath(this.state.value, fieldPath, true) : this.state.text;
@@ -286,7 +287,7 @@ export abstract class MultiValueVariable<TState extends MultiValueVariableState 
 
   public getDefaultMultiState(options: VariableValueOption[]) {
     if (this.state.defaultToAll) {
-      return { value: [ALL_VARIABLE_VALUE], text: [ALL_VARIABLE_TEXT] };
+      return { value: [ALL_VARIABLE_VALUE], text: [t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT)] };
     } else if (options.length > 0) {
       return { value: [options[0].value], text: [options[0].label], properties: [options[0].properties] };
     } else {
@@ -296,7 +297,7 @@ export abstract class MultiValueVariable<TState extends MultiValueVariableState 
 
   protected getDefaultSingleState(options: VariableValueOption[]): VariableValueOption {
     if (this.state.defaultToAll) {
-      return { value: ALL_VARIABLE_VALUE, label: ALL_VARIABLE_TEXT };
+      return { value: ALL_VARIABLE_VALUE, label: t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT) };
     } else if (options.length > 0) {
       return { value: options[0].value, label: options[0].label, properties: options[0].properties };
     } else {
@@ -332,7 +333,7 @@ export abstract class MultiValueVariable<TState extends MultiValueVariableState 
       // If last value is the All value then replace all with it
       if (value[value.length - 1] === ALL_VARIABLE_VALUE) {
         value = [ALL_VARIABLE_VALUE];
-        text = [ALL_VARIABLE_TEXT];
+        text = [t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT)];
       }
       // If the first value is the ALL value and we have other values, then remove the All value
       else if (value[0] === ALL_VARIABLE_VALUE && value.length > 1) {
@@ -366,7 +367,7 @@ export abstract class MultiValueVariable<TState extends MultiValueVariableState 
 
   private findLabelTextForValue(value: VariableValueSingle): VariableValueSingle {
     if (value === ALL_VARIABLE_VALUE) {
-      return ALL_VARIABLE_TEXT;
+      return t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT);
     }
 
     const option = this.state.options.find((x) => x.value === value);
@@ -393,7 +394,7 @@ export abstract class MultiValueVariable<TState extends MultiValueVariableState 
     let options = this.state.options;
 
     if (this.state.includeAll) {
-      options = [{ value: ALL_VARIABLE_VALUE, label: ALL_VARIABLE_TEXT }, ...options];
+      options = [{ value: ALL_VARIABLE_VALUE, label: t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT) }, ...options];
     }
 
     if (includeCurrentValue && !Array.isArray(this.state.value)) {
@@ -520,9 +521,9 @@ export class MultiValueUrlSyncHandler<TState extends MultiValueVariableState = M
 }
 
 function handleLegacyUrlAllValue(value: string | string[]) {
-  if (isArray(value) && value[0] === ALL_VARIABLE_TEXT) {
+  if (isArray(value) && value[0] === t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT)) {
     return [ALL_VARIABLE_VALUE];
-  } else if (value === ALL_VARIABLE_TEXT) {
+  } else if (value === t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT)) {
     return ALL_VARIABLE_VALUE;
   }
 
@@ -538,7 +539,7 @@ export class CustomAllValue implements CustomVariableValue {
 
   public formatter(formatNameOrFn?: string | VariableCustomFormatterFn): string {
     if (formatNameOrFn === VariableFormatID.Text) {
-      return ALL_VARIABLE_TEXT;
+      return t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT);
     }
 
     if (formatNameOrFn === VariableFormatID.PercentEncode) {
@@ -546,7 +547,7 @@ export class CustomAllValue implements CustomVariableValue {
     }
 
     if (formatNameOrFn === VariableFormatID.QueryParam) {
-      return formatRegistry.get(VariableFormatID.QueryParam).formatter(ALL_VARIABLE_TEXT, [], this._variable);
+      return formatRegistry.get(VariableFormatID.QueryParam).formatter(t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT), [], this._variable);
     }
 
     return this._value;

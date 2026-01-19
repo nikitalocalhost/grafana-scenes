@@ -1,3 +1,4 @@
+import { t } from '@grafana/i18n';
 import { lastValueFrom } from 'rxjs';
 
 import { ALL_VARIABLE_TEXT, ALL_VARIABLE_VALUE } from '../constants';
@@ -52,7 +53,7 @@ describe('MultiValueVariable', () => {
         name: 'test',
         options: [],
         value: ALL_VARIABLE_VALUE,
-        text: ALL_VARIABLE_TEXT,
+        text: t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT),
         optionsToReturn: [
           { label: 'B', value: 'B' },
           { label: 'C', value: 'C' },
@@ -228,7 +229,7 @@ describe('MultiValueVariable', () => {
       await lastValueFrom(variable.validateAndUpdate());
 
       expect(variable.state.value).toEqual([ALL_VARIABLE_VALUE]);
-      expect(variable.state.text).toEqual([ALL_VARIABLE_TEXT]);
+      expect(variable.state.text).toEqual([t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT)]);
     });
 
     it('Should handle $__all value and send change event when value is still $__all, but options change', async () => {
@@ -241,7 +242,7 @@ describe('MultiValueVariable', () => {
         ],
         includeAll: true,
         value: ALL_VARIABLE_VALUE,
-        text: ALL_VARIABLE_TEXT,
+        text: t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT),
         delayMs: 0,
         updateOptions: false, // don't update options in TestVar, MultiVar will update it anyway
       });
@@ -252,7 +253,7 @@ describe('MultiValueVariable', () => {
       await lastValueFrom(variable.validateAndUpdate());
 
       expect(variable.state.value).toBe(ALL_VARIABLE_VALUE);
-      expect(variable.state.text).toBe(ALL_VARIABLE_TEXT);
+      expect(variable.state.text).toBe(t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT));
       expect(variable.state.options).toEqual(variable.state.optionsToReturn);
       expect(changeEvent).toBeDefined();
     });
@@ -267,7 +268,7 @@ describe('MultiValueVariable', () => {
         ],
         includeAll: true,
         value: ALL_VARIABLE_VALUE,
-        text: ALL_VARIABLE_TEXT,
+        text: t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT),
         delayMs: 0,
       });
 
@@ -277,7 +278,7 @@ describe('MultiValueVariable', () => {
       await lastValueFrom(variable.validateAndUpdate());
 
       expect(variable.state.value).toBe(ALL_VARIABLE_VALUE);
-      expect(variable.state.text).toBe(ALL_VARIABLE_TEXT);
+      expect(variable.state.text).toBe(t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT));
       expect(variable.state.options).toEqual(variable.state.optionsToReturn);
       expect(changeEvent).not.toBeDefined();
     });
@@ -296,7 +297,7 @@ describe('MultiValueVariable', () => {
       await lastValueFrom(variable.validateAndUpdate());
 
       expect(variable.state.value).toBe(ALL_VARIABLE_VALUE);
-      expect(variable.state.text).toBe(ALL_VARIABLE_TEXT);
+      expect(variable.state.text).toBe(t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT));
     });
 
     it('Should correct $__all text value if not correct', async () => {
@@ -314,7 +315,7 @@ describe('MultiValueVariable', () => {
       await lastValueFrom(variable.validateAndUpdate());
 
       expect(variable.state.value).toBe(ALL_VARIABLE_VALUE);
-      expect(variable.state.text).toBe(ALL_VARIABLE_TEXT);
+      expect(variable.state.text).toBe(t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT));
     });
   });
 
@@ -454,7 +455,7 @@ describe('MultiValueVariable', () => {
         delayMs: 0,
       });
 
-      expect(variable.getValueText()).toBe(ALL_VARIABLE_TEXT);
+      expect(variable.getValueText()).toBe(t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT));
     });
 
     it('getValueText should return "All" text when value is $__all with custom allValue', () => {
@@ -468,7 +469,7 @@ describe('MultiValueVariable', () => {
         delayMs: 0,
       });
 
-      expect(variable.getValueText()).toBe(ALL_VARIABLE_TEXT);
+      expect(variable.getValueText()).toBe(t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT));
     });
 
     describe('When option properties are present', () => {
@@ -570,7 +571,9 @@ describe('MultiValueVariable', () => {
       const value = variable.getValue() as CustomAllValue;
       expect(value.formatter()).toBe('.*');
       // Should have special handling for text format
-      expect(value.formatter(VariableFormatID.Text)).toBe(ALL_VARIABLE_TEXT);
+      expect(value.formatter(VariableFormatID.Text)).toBe(
+        t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT)
+      );
       // Should ignore most formats
       expect(value.formatter(VariableFormatID.Regex)).toBe('.*');
       // Should not ignore url encoding
@@ -624,7 +627,7 @@ describe('MultiValueVariable', () => {
         const variable = new TestVariable({
           name: 'user',
           value: ALL_VARIABLE_VALUE,
-          text: ALL_VARIABLE_TEXT,
+          text: t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT),
           options: [
             { label: 'Clementina DuBuque', value: '10', properties: { username: 'Moriah.Stanton' } },
             { label: 'Leanne Graham', value: '11', properties: { username: 'Bret' } },
@@ -693,7 +696,7 @@ describe('MultiValueVariable', () => {
       });
 
       expect(variable.getOptionsForSelect()).toEqual([
-        { label: ALL_VARIABLE_TEXT, value: ALL_VARIABLE_VALUE },
+        { label: t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT), value: ALL_VARIABLE_VALUE },
         { label: 'A', value: '1' },
       ]);
     });
@@ -831,11 +834,11 @@ describe('MultiValueVariable', () => {
         ],
         includeAll: true,
         value: ALL_VARIABLE_VALUE,
-        text: ALL_VARIABLE_TEXT,
+        text: t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT),
         delayMs: 0,
       });
 
-      variable.urlSync?.updateFromUrl({ ['var-test']: ALL_VARIABLE_TEXT });
+      variable.urlSync?.updateFromUrl({ ['var-test']: t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT) });
 
       await lastValueFrom(variable.validateAndUpdate());
 
@@ -857,7 +860,9 @@ describe('MultiValueVariable', () => {
         delayMs: 0,
       });
 
-      variable.urlSync?.updateFromUrl({ ['var-test']: [ALL_VARIABLE_TEXT] });
+      variable.urlSync?.updateFromUrl({
+        ['var-test']: [t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT)],
+      });
 
       await lastValueFrom(variable.validateAndUpdate());
 
@@ -874,14 +879,14 @@ describe('MultiValueVariable', () => {
         includeAll: true,
         isMulti: true,
         value: ALL_VARIABLE_VALUE,
-        text: ALL_VARIABLE_TEXT,
+        text: t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT),
         allValue: '.*',
         delayMs: 0,
       });
 
       variable.urlSync?.updateFromUrl({ ['var-test']: '.*' });
       expect(variable.state.value).toEqual(ALL_VARIABLE_VALUE);
-      expect(variable.state.text).toEqual(ALL_VARIABLE_TEXT);
+      expect(variable.state.text).toEqual(t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT));
     });
 
     it('updateFromUrl with key value pair should lookup text representation ', async () => {
@@ -985,7 +990,7 @@ describe('MultiValueVariable', () => {
             delayMs: 0,
             skipUrlSync: true,
             value: ALL_VARIABLE_VALUE,
-            text: ALL_VARIABLE_TEXT,
+            text: t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT),
             optionsToReturn: [
               { label: 'Test', value: 'test', properties: { id: 'test', display: 'Test', location: 'US' } },
               { label: 'Stag', value: 'stag', properties: { id: 'stag', display: 'Stag', location: 'SG' } },

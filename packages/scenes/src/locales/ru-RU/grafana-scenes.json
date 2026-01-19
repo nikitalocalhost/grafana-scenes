@@ -93,6 +93,11 @@
           "placeholder-select-value": "Выбрать значение"
         }
       },
+      "constants": {
+        "all": "Все",
+        "none": "Пусто",
+        "auto": "Авто"
+      },
       "data-source-variable": {
         "label": {
           "default": "по умолчанию"

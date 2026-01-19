@@ -1,3 +1,4 @@
+import { t } from '@grafana/i18n'
 import { ALL_VARIABLE_TEXT, ALL_VARIABLE_VALUE } from '../constants';
 import { getOptionSearcher } from './getOptionSearcher';
 
@@ -10,7 +11,7 @@ describe('getOptionSearcher', () => {
   it('Should return include All option when includeAll is true', async () => {
     const optionSearcher = getOptionSearcher([{ label: 'A', value: '1' }], true);
     expect(optionSearcher('')).toEqual([
-      { label: ALL_VARIABLE_TEXT, value: ALL_VARIABLE_VALUE },
+      { label: t('grafana-scenes.variables.constants.all', ALL_VARIABLE_TEXT), value: ALL_VARIABLE_VALUE },
       { label: 'A', value: '1' },
     ]);
   });

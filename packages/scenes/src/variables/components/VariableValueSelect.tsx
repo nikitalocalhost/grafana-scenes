@@ -156,7 +156,8 @@ export function VariableValueSelectMulti({
     return inputValue;
   };
 
-  const placeholder = options.length > 0 ? 'Select value' : '';
+  const placeholder =
+    options.length > 0 ? t('grafana-scenes.variables.interval-variable.placeholder-select-value', 'Select value') : '';
   const filteredOptions = optionSearcher(inputValue);
 
   return (
