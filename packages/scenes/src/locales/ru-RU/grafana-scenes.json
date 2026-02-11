@@ -46,8 +46,8 @@
         "aria-label-pane-resize-widget": "Виджет изменения размера панелей"
       },
       "time-picker": {
-        "move-backward-tooltip": "",
-        "move-forward-tooltip": ""
+        "move-backward-tooltip": "Переместить на {{moveBackwardDuration}} назад",
+        "move-forward-tooltip": "Переместить на {{moveForwardDuration}} вперед"
       },
       "viz-panel": {
         "title": {

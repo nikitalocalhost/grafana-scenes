@@ -230,7 +230,7 @@ export function SceneRefreshPickerRenderer({ model }: SceneComponentProps<SceneR
   }
 
   if (withText) {
-    width = '96px';
+    width = '112px';
   }
 
   return (
